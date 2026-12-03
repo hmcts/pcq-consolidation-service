@@ -1,6 +1,5 @@
 package uk.gov.hmcts.reform.pcqconsolidationservice;
 
-import com.microsoft.applicationinsights.TelemetryClient;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -22,14 +21,10 @@ class ConsolidationApplicationTest {
     @Mock
     private ConsolidationComponent testConsolidationComponent;
 
-    @Mock
-    private TelemetryClient client;
-
     @Test
     void testApplicationExecuted() throws Exception {
         testConsolidationApplication.run(null);
         verify(testConsolidationComponent, times(1)).execute();
-        verify(client, times(1)).flush();
     }
 
     @Test

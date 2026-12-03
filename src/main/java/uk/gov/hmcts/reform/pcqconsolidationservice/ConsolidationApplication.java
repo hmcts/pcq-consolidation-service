@@ -1,9 +1,7 @@
 package uk.gov.hmcts.reform.pcqconsolidationservice;
 
-import com.microsoft.applicationinsights.TelemetryClient;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.SpringApplication;
@@ -20,11 +18,6 @@ public class ConsolidationApplication implements ApplicationRunner {
 
     private final ConsolidationComponent consolidationComponent;
 
-    private final TelemetryClient client;
-
-    @Value("${telemetry.wait.period:10000}")
-    private int waitPeriod;
-
     @Override
     public void run(ApplicationArguments args) throws Exception {
 
@@ -37,16 +30,8 @@ public class ConsolidationApplication implements ApplicationRunner {
             log.error("Error executing Consolidation service : " +  e);
             //To have stack trace
             log.error("Error executing Consolidation service", e);
-        } finally {
-            client.flush();
-            waitTelemetryGracefulPeriod();
         }
 
-    }
-
-    @SuppressWarnings("PMD.DoNotUseThreads")
-    private void waitTelemetryGracefulPeriod() throws InterruptedException {
-        Thread.sleep(waitPeriod);
     }
 
     public static void main(String[] args) {

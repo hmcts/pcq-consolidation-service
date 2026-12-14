@@ -17,14 +17,11 @@ import uk.gov.hmcts.reform.pcqconsolidationservice.ccd.util.CaseCreator;
 
 import java.io.IOException;
 import java.net.URI;
-import java.sql.Timestamp;
-import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 
@@ -32,7 +29,6 @@ import static uk.gov.hmcts.reform.pcq.commons.tests.utils.TestUtils.jsonObjectFr
 import static uk.gov.hmcts.reform.pcq.commons.tests.utils.TestUtils.jsonStringFromFile;
 
 @Slf4j
-@SuppressWarnings("PMD.ReplaceJavaUtilDate")
 public class ConsolidationServiceTestBase {
 
     private static final String COMPLETED_DATE_FORMAT = "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'";
@@ -135,14 +131,9 @@ public class ConsolidationServiceTestBase {
     }
 
     private String updateCompletedDate(String completedDateStr) {
-        Timestamp completedTime = PcqUtils.getTimeFromString(completedDateStr);
-        Date currentDate = new Date();
-        completedTime.setTime(currentDate.getTime());
-        return convertTimeStampToString(completedTime);
-    }
-
-    private String convertTimeStampToString(Timestamp timestamp) {
-        SimpleDateFormat dateFormat = new SimpleDateFormat(COMPLETED_DATE_FORMAT, Locale.UK);
-        return dateFormat.format(timestamp);
+        PcqUtils.getLocalDateFromString(completedDateStr); //just for validation
+        //Set current time in completed Date
+        LocalDateTime currentDateTime = LocalDateTime.now();
+        return PcqUtils.convertLocalDateTimeToString(currentDateTime);
     }
 }

@@ -192,7 +192,7 @@ dependencyCheck {
 
 dependencyManagement {
     dependencies {
-        dependency 'com.github.jknack:handlebars:4.5.8'
+        dependency 'com.github.jknack:handlebars:4.6.0'
 
         // CVE-2021-29425
         dependency group: 'commons-io', name: 'commons-io', version: '2.22.0'

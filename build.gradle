@@ -215,7 +215,7 @@ ext['netty.version'] = '4.2.22.Final'
 def versions = [
         reformLogging       : '8.0.0',
         springBoot          : springBoot.class.package.implementationVersion,
-        restAssured         : '6.3.0',
+        restAssured         : '7.0.0',
         lombok              : '1.18.48',
         sonarPitest         : '0.5'
 ]
